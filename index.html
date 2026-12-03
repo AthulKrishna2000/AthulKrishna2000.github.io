@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -216,22 +216,23 @@
   </footer>
 
   <div id="gallery" class="gallery" aria-hidden="true">
-    <div class="gallery-backdrop" data-close="1"></div>
     <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
       <header class="gallery-head">
         <div>
           <p class="gallery-kicker">Bytes Flutter UI</p>
           <h3 id="gallery-title">Screenshots</h3>
         </div>
-        <button type="button" class="gallery-close" data-close="1" aria-label="Close gallery">&times;</button>
+        <button type="button" class="gallery-close" id="gallery-close" aria-label="Close gallery">&times;</button>
       </header>
       <div class="gallery-stage">
-        <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Previous">&lsaquo;</button>
         <figure class="gallery-frame">
-          <img id="gallery-img" src="" alt="" />
+          <img id="gallery-img" alt="" />
           <figcaption id="gallery-caption"></figcaption>
         </figure>
-        <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Next">&rsaquo;</button>
+      </div>
+      <div class="gallery-nav-row">
+        <button type="button" class="gallery-nav" id="gallery-prev" aria-label="Previous">&lsaquo;</button>
+        <button type="button" class="gallery-nav" id="gallery-next" aria-label="Next">&rsaquo;</button>
       </div>
       <div class="gallery-foot">
         <div id="gallery-dots" class="gallery-dots"></div>
@@ -298,11 +299,13 @@
       var dotsEl = document.getElementById('gallery-dots');
       var prevBtn = document.getElementById('gallery-prev');
       var nextBtn = document.getElementById('gallery-next');
+      var closeBtn = document.getElementById('gallery-close');
       var slides = [];
       var index = 0;
+      var openedAt = 0;
 
       function isOpen() {
-        return root && root.classList.contains('is-open');
+        return !!(root && root.classList.contains('is-open'));
       }
 
       function renderSlide() {
@@ -335,6 +338,7 @@
               dot.setAttribute('aria-label', 'Go to slide ' + (dotIndex + 1));
               dot.addEventListener('click', function (e) {
                 e.preventDefault();
+                e.stopPropagation();
                 index = dotIndex;
                 renderSlide();
               });
@@ -343,17 +347,19 @@
           }
         }
         renderSlide();
+        openedAt = Date.now();
         root.classList.add('is-open');
         root.setAttribute('aria-hidden', 'false');
         document.body.classList.add('gallery-open');
+        if (closeBtn) closeBtn.focus();
       }
 
       function closeGallery() {
         if (!root) return;
+        if (Date.now() - openedAt < 350) return;
         root.classList.remove('is-open');
         root.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('gallery-open');
-        if (imgEl) imgEl.removeAttribute('src');
       }
 
       function step(delta) {
@@ -362,29 +368,71 @@
         renderSlide();
       }
 
+      function findGalleryButton(node) {
+        while (node && node !== document) {
+          if (node.getAttribute && node.getAttribute('data-gallery')) return node;
+          node = node.parentNode;
+        }
+        return null;
+      }
+
       document.addEventListener('click', function (e) {
-        var openBtn = e.target.closest ? e.target.closest('[data-gallery]') : null;
+        var openBtn = findGalleryButton(e.target);
         if (openBtn) {
           e.preventDefault();
+          e.stopPropagation();
           openGallery(openBtn.getAttribute('data-gallery'));
-          return;
         }
-        var closeEl = e.target.closest ? e.target.closest('[data-close]') : null;
-        if (closeEl && isOpen()) {
-          e.preventDefault();
-          closeGallery();
-        }
-      });
+      }, true);
 
-      if (prevBtn) prevBtn.addEventListener('click', function (e) { e.preventDefault(); step(-1); });
-      if (nextBtn) nextBtn.addEventListener('click', function (e) { e.preventDefault(); step(1); });
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openedAt = 0;
+          closeGallery();
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          step(-1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          step(1);
+        });
+      }
 
       document.addEventListener('keydown', function (e) {
         if (!isOpen()) return;
-        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'Escape') {
+          openedAt = 0;
+          closeGallery();
+        }
         if (e.key === 'ArrowLeft') step(-1);
         if (e.key === 'ArrowRight') step(1);
       });
+
+      var touchX = null;
+      if (root) {
+        root.addEventListener('touchstart', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          touchX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        root.addEventListener('touchend', function (e) {
+          if (touchX === null || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) < 50) return;
+          if (dx < 0) step(1);
+          else step(-1);
+        }, { passive: true });
+      }
     })();
   </script>
 </body>
