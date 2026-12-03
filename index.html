@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -215,23 +215,23 @@
     <p>© <span id="year"></span> Athul Krishna K T · Flutter Developer</p>
   </footer>
 
-  <div id="gallery" class="gallery" hidden aria-hidden="true">
-    <div class="gallery-backdrop" data-close></div>
+  <div id="gallery" class="gallery" aria-hidden="true">
+    <div class="gallery-backdrop" data-close="1"></div>
     <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
       <header class="gallery-head">
         <div>
           <p class="gallery-kicker">Bytes Flutter UI</p>
           <h3 id="gallery-title">Screenshots</h3>
         </div>
-        <button type="button" class="gallery-close" data-close aria-label="Close gallery">×</button>
+        <button type="button" class="gallery-close" data-close="1" aria-label="Close gallery">&times;</button>
       </header>
       <div class="gallery-stage">
-        <button type="button" class="gallery-nav gallery-prev" aria-label="Previous">‹</button>
+        <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Previous">&lsaquo;</button>
         <figure class="gallery-frame">
           <img id="gallery-img" src="" alt="" />
           <figcaption id="gallery-caption"></figcaption>
         </figure>
-        <button type="button" class="gallery-nav gallery-next" aria-label="Next">›</button>
+        <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Next">&rsaquo;</button>
       </div>
       <div class="gallery-foot">
         <div id="gallery-dots" class="gallery-dots"></div>
@@ -241,126 +241,151 @@
   </div>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    const galleries = {
-      customer: {
-        title: 'Customer app',
-        slides: [
-          { src: 'assets/screenshots/home.jpg', caption: 'Home — Food / Daily / Drop' },
-          { src: 'assets/screenshots/restaurant-menu.jpg', caption: 'Restaurant menu & add to cart' },
-          { src: 'assets/screenshots/orders.jpg', caption: 'My Orders — Food / Daily / Drop' },
-          { src: 'assets/screenshots/drop-locations.jpg', caption: 'Drop — pickup, vehicle, charge' },
-          { src: 'assets/screenshots/profile.jpg', caption: 'Profile, wallet & student offer' }
-        ]
-      },
-      rider: {
-        title: 'Rider app',
-        slides: [
-          { src: 'assets/screenshots/rider-missions.jpg', caption: "Today’s Missions — pending / in progress" },
-          { src: 'assets/screenshots/rider-order-details.jpg', caption: 'Order details — accept & call customer' },
-          { src: 'assets/screenshots/rider-profile.jpg', caption: 'Profile — status, rating, earnings' },
-          { src: 'assets/screenshots/rider-wallet.jpg', caption: 'Wallet — earnings, cash / UPI, incentives' }
-        ]
-      },
-      merchant: {
-        title: 'Merchant app',
-        slides: [
-          { src: 'assets/screenshots/merchant-orders.jpg', caption: "Today’s Orders — pending confirmation" },
-          { src: 'assets/screenshots/merchant-products.jpg', caption: 'Products — featured, variants, pricing' },
-          { src: 'assets/screenshots/merchant-requests.jpg', caption: 'Requests — delivery request flow' },
-          { src: 'assets/screenshots/merchant-settings.jpg', caption: 'Settings — live status, payouts, reviews' }
-        ]
-      },
-      admin: {
-        title: 'Admin app',
-        slides: [
-          { src: 'assets/screenshots/admin-orders.jpg', caption: 'Orders — Food / Daily / Drop filters' },
-          { src: 'assets/screenshots/admin-order-details.jpg', caption: 'Order details — accept, edit, cancel' },
-          { src: 'assets/screenshots/admin-merchants.jpg', caption: 'Merchants — live grid, pin, pause all' },
-          { src: 'assets/screenshots/admin-merchant-dashboard.jpg', caption: 'Merchant dashboard — status & tools' },
-          { src: 'assets/screenshots/admin-finance-summary.jpg', caption: 'Finance Summary — pending, balance' },
-          { src: 'assets/screenshots/admin-finance-report.jpg', caption: 'Finance Report — status chart & totals' },
-          { src: 'assets/screenshots/admin-community.jpg', caption: 'Community — posts by customer / admin / merchant' },
-          { src: 'assets/screenshots/admin-customer-posts.jpg', caption: 'Customer posts — reviews & photos' },
-          { src: 'assets/screenshots/admin-others.jpg', caption: 'Others — coupons, riders, banners, ads' }
-        ]
+      var galleries = {
+        customer: {
+          title: 'Customer app',
+          slides: [
+            { src: 'assets/screenshots/home.jpg', caption: 'Home - Food / Daily / Drop' },
+            { src: 'assets/screenshots/restaurant-menu.jpg', caption: 'Restaurant menu & add to cart' },
+            { src: 'assets/screenshots/orders.jpg', caption: 'My Orders - Food / Daily / Drop' },
+            { src: 'assets/screenshots/drop-locations.jpg', caption: 'Drop - pickup, vehicle, charge' },
+            { src: 'assets/screenshots/profile.jpg', caption: 'Profile, wallet & student offer' }
+          ]
+        },
+        rider: {
+          title: 'Rider app',
+          slides: [
+            { src: 'assets/screenshots/rider-missions.jpg', caption: "Today's Missions - pending / in progress" },
+            { src: 'assets/screenshots/rider-order-details.jpg', caption: 'Order details - accept & call customer' },
+            { src: 'assets/screenshots/rider-profile.jpg', caption: 'Profile - status, rating, earnings' },
+            { src: 'assets/screenshots/rider-wallet.jpg', caption: 'Wallet - earnings, cash / UPI, incentives' }
+          ]
+        },
+        merchant: {
+          title: 'Merchant app',
+          slides: [
+            { src: 'assets/screenshots/merchant-orders.jpg', caption: "Today's Orders - pending confirmation" },
+            { src: 'assets/screenshots/merchant-products.jpg', caption: 'Products - featured, variants, pricing' },
+            { src: 'assets/screenshots/merchant-requests.jpg', caption: 'Requests - delivery request flow' },
+            { src: 'assets/screenshots/merchant-settings.jpg', caption: 'Settings - live status, payouts, reviews' }
+          ]
+        },
+        admin: {
+          title: 'Admin app',
+          slides: [
+            { src: 'assets/screenshots/admin-orders.jpg', caption: 'Orders - Food / Daily / Drop filters' },
+            { src: 'assets/screenshots/admin-order-details.jpg', caption: 'Order details - accept, edit, cancel' },
+            { src: 'assets/screenshots/admin-merchants.jpg', caption: 'Merchants - live grid, pin, pause all' },
+            { src: 'assets/screenshots/admin-merchant-dashboard.jpg', caption: 'Merchant dashboard - status & tools' },
+            { src: 'assets/screenshots/admin-finance-summary.jpg', caption: 'Finance Summary - pending, balance' },
+            { src: 'assets/screenshots/admin-finance-report.jpg', caption: 'Finance Report - status chart & totals' },
+            { src: 'assets/screenshots/admin-community.jpg', caption: 'Community - posts by customer / admin / merchant' },
+            { src: 'assets/screenshots/admin-customer-posts.jpg', caption: 'Customer posts - reviews & photos' },
+            { src: 'assets/screenshots/admin-others.jpg', caption: 'Others - coupons, riders, banners, ads' }
+          ]
+        }
+      };
+
+      var root = document.getElementById('gallery');
+      var titleEl = document.getElementById('gallery-title');
+      var imgEl = document.getElementById('gallery-img');
+      var captionEl = document.getElementById('gallery-caption');
+      var countEl = document.getElementById('gallery-count');
+      var dotsEl = document.getElementById('gallery-dots');
+      var prevBtn = document.getElementById('gallery-prev');
+      var nextBtn = document.getElementById('gallery-next');
+      var slides = [];
+      var index = 0;
+
+      function isOpen() {
+        return root && root.classList.contains('is-open');
       }
-    };
 
-    const root = document.getElementById('gallery');
-    const titleEl = document.getElementById('gallery-title');
-    const imgEl = document.getElementById('gallery-img');
-    const captionEl = document.getElementById('gallery-caption');
-    const countEl = document.getElementById('gallery-count');
-    const dotsEl = document.getElementById('gallery-dots');
-    let slides = [];
-    let index = 0;
+      function renderSlide() {
+        var slide = slides[index];
+        if (!slide || !imgEl) return;
+        imgEl.src = slide.src;
+        imgEl.alt = slide.caption;
+        if (captionEl) captionEl.textContent = slide.caption;
+        if (countEl) countEl.textContent = (index + 1) + ' / ' + slides.length;
+        if (!dotsEl) return;
+        var dots = dotsEl.querySelectorAll('button');
+        for (var i = 0; i < dots.length; i++) {
+          if (i === index) dots[i].classList.add('is-active');
+          else dots[i].classList.remove('is-active');
+        }
+      }
 
-    function renderSlide() {
-      const slide = slides[index];
-      if (!slide) return;
-      imgEl.src = slide.src;
-      imgEl.alt = slide.caption;
-      captionEl.textContent = slide.caption;
-      countEl.textContent = (index + 1) + ' / ' + slides.length;
-      dotsEl.querySelectorAll('button').forEach(function (dot, i) {
-        dot.classList.toggle('is-active', i === index);
+      function openGallery(key) {
+        var gallery = galleries[key];
+        if (!gallery || !root) return;
+        slides = gallery.slides;
+        index = 0;
+        if (titleEl) titleEl.textContent = gallery.title;
+        if (dotsEl) {
+          dotsEl.innerHTML = '';
+          for (var i = 0; i < slides.length; i++) {
+            (function (dotIndex) {
+              var dot = document.createElement('button');
+              dot.type = 'button';
+              dot.setAttribute('aria-label', 'Go to slide ' + (dotIndex + 1));
+              dot.addEventListener('click', function (e) {
+                e.preventDefault();
+                index = dotIndex;
+                renderSlide();
+              });
+              dotsEl.appendChild(dot);
+            })(i);
+          }
+        }
+        renderSlide();
+        root.classList.add('is-open');
+        root.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('gallery-open');
+      }
+
+      function closeGallery() {
+        if (!root) return;
+        root.classList.remove('is-open');
+        root.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('gallery-open');
+        if (imgEl) imgEl.removeAttribute('src');
+      }
+
+      function step(delta) {
+        if (!slides.length) return;
+        index = (index + delta + slides.length) % slides.length;
+        renderSlide();
+      }
+
+      document.addEventListener('click', function (e) {
+        var openBtn = e.target.closest ? e.target.closest('[data-gallery]') : null;
+        if (openBtn) {
+          e.preventDefault();
+          openGallery(openBtn.getAttribute('data-gallery'));
+          return;
+        }
+        var closeEl = e.target.closest ? e.target.closest('[data-close]') : null;
+        if (closeEl && isOpen()) {
+          e.preventDefault();
+          closeGallery();
+        }
       });
-    }
 
-    function openGallery(key) {
-      const gallery = galleries[key];
-      if (!gallery) return;
-      slides = gallery.slides;
-      index = 0;
-      titleEl.textContent = gallery.title;
-      dotsEl.innerHTML = '';
-      slides.forEach(function (_, i) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-        dot.addEventListener('click', function () {
-          index = i;
-          renderSlide();
-        });
-        dotsEl.appendChild(dot);
+      if (prevBtn) prevBtn.addEventListener('click', function (e) { e.preventDefault(); step(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', function (e) { e.preventDefault(); step(1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (!isOpen()) return;
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
       });
-      renderSlide();
-      root.hidden = false;
-      root.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('gallery-open');
-    }
-
-    function closeGallery() {
-      root.hidden = true;
-      root.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('gallery-open');
-      imgEl.removeAttribute('src');
-    }
-
-    function step(delta) {
-      if (!slides.length) return;
-      index = (index + delta + slides.length) % slides.length;
-      renderSlide();
-    }
-
-    document.querySelectorAll('[data-gallery]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        openGallery(btn.getAttribute('data-gallery'));
-      });
-    });
-    root.querySelectorAll('[data-close]').forEach(function (el) {
-      el.addEventListener('click', closeGallery);
-    });
-    root.querySelector('.gallery-prev').addEventListener('click', function () { step(-1); });
-    root.querySelector('.gallery-next').addEventListener('click', function () { step(1); });
-    document.addEventListener('keydown', function (e) {
-      if (root.hidden) return;
-      if (e.key === 'Escape') closeGallery();
-      if (e.key === 'ArrowLeft') step(-1);
-      if (e.key === 'ArrowRight') step(1);
-    });
+    })();
   </script>
 </body>
 </html>

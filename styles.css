@@ -286,6 +286,8 @@ strong { color: #fff; font-weight: 600; }
   margin-top: 14px;
 }
 .ui-app-card {
+  -webkit-appearance: none;
+  appearance: none;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -295,29 +297,42 @@ strong { color: #fff; font-weight: 600; }
   padding: 18px 18px 16px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--text);
+  background: #151f38;
+  color: #e8eefc;
   cursor: pointer;
   box-shadow: var(--shadow);
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-  font: inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(61, 220, 132, 0.25);
 }
-.ui-app-card:hover {
+.ui-app-card:hover,
+.ui-app-card:focus {
   transform: translateY(-2px);
   border-color: rgba(61, 220, 132, 0.4);
   background: #182441;
+  outline: none;
+}
+.ui-app-card:active {
+  transform: scale(0.99);
 }
 .ui-app-label {
+  display: block;
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.05rem;
+  color: #fff;
 }
 .ui-app-meta {
+  display: block;
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.35;
 }
 .ui-app-cta {
+  display: block;
   margin-top: 8px;
   color: var(--accent);
   font-size: 0.9rem;
@@ -328,12 +343,14 @@ body.gallery-open { overflow: hidden; }
 .gallery {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  display: grid;
+  z-index: 9999;
+  display: none;
   place-items: center;
   padding: 18px;
 }
-.gallery[hidden] { display: none !important; }
+.gallery.is-open {
+  display: grid;
+}
 .gallery-backdrop {
   position: absolute;
   inset: 0;
