@@ -18,6 +18,7 @@
     <nav>
       <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#ui">UI</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -90,6 +91,10 @@
               <li>Online payments (Cashfree / NTT / Pay Now) and COD flows</li>
               <li><strong>Bytes Drop</strong> — raise request, vehicle types, pickup/dropoff, status UX + FCM</li>
               <li>Dio + Hive session, maps, push notifications, 401 handling</li>
+              <li>Customer UI: home (Food/Daily/Drop), menu, orders filters, profile/wallet</li>
+              <li>Rider UI: missions board, accept order, online status, wallet / incentives</li>
+              <li>Merchant UI: today’s orders, products catalog, delivery requests, store open/close</li>
+              <li>Admin UI: live orders, merchants, finance summary / report, community, ops menus</li>
             </ul>
           </div>
           <div>
@@ -108,6 +113,33 @@
           <span>Node.js*</span><span>React*</span><span>Cursor</span>
         </div>
       </article>
+
+      <section id="ui" class="ui-block">
+        <h3 class="ui-title">App UI samples</h3>
+        <p class="section-note">Screenshots stay off the main page. Open a gallery for each Bytes Flutter app.</p>
+        <div class="ui-app-grid">
+          <button type="button" class="ui-app-card" data-gallery="customer">
+            <span class="ui-app-label">Customer</span>
+            <span class="ui-app-meta">5 screens · home, menu, orders, Drop, profile</span>
+            <span class="ui-app-cta">View screenshots →</span>
+          </button>
+          <button type="button" class="ui-app-card" data-gallery="rider">
+            <span class="ui-app-label">Rider</span>
+            <span class="ui-app-meta">4 screens · missions, accept, profile, wallet</span>
+            <span class="ui-app-cta">View screenshots →</span>
+          </button>
+          <button type="button" class="ui-app-card" data-gallery="merchant">
+            <span class="ui-app-label">Merchant</span>
+            <span class="ui-app-meta">4 screens · orders, products, requests, settings</span>
+            <span class="ui-app-cta">View screenshots →</span>
+          </button>
+          <button type="button" class="ui-app-card" data-gallery="admin">
+            <span class="ui-app-label">Admin</span>
+            <span class="ui-app-meta">9 screens · orders, merchants, finance, community</span>
+            <span class="ui-app-cta">View screenshots →</span>
+          </button>
+        </div>
+      </section>
 
       <article class="card">
         <div class="card-top">
@@ -183,8 +215,152 @@
     <p>© <span id="year"></span> Athul Krishna K T · Flutter Developer</p>
   </footer>
 
+  <div id="gallery" class="gallery" hidden aria-hidden="true">
+    <div class="gallery-backdrop" data-close></div>
+    <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+      <header class="gallery-head">
+        <div>
+          <p class="gallery-kicker">Bytes Flutter UI</p>
+          <h3 id="gallery-title">Screenshots</h3>
+        </div>
+        <button type="button" class="gallery-close" data-close aria-label="Close gallery">×</button>
+      </header>
+      <div class="gallery-stage">
+        <button type="button" class="gallery-nav gallery-prev" aria-label="Previous">‹</button>
+        <figure class="gallery-frame">
+          <img id="gallery-img" src="" alt="" />
+          <figcaption id="gallery-caption"></figcaption>
+        </figure>
+        <button type="button" class="gallery-nav gallery-next" aria-label="Next">›</button>
+      </div>
+      <div class="gallery-foot">
+        <div id="gallery-dots" class="gallery-dots"></div>
+        <p id="gallery-count" class="gallery-count"></p>
+      </div>
+    </div>
+  </div>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const galleries = {
+      customer: {
+        title: 'Customer app',
+        slides: [
+          { src: 'assets/screenshots/home.jpg', caption: 'Home — Food / Daily / Drop' },
+          { src: 'assets/screenshots/restaurant-menu.jpg', caption: 'Restaurant menu & add to cart' },
+          { src: 'assets/screenshots/orders.jpg', caption: 'My Orders — Food / Daily / Drop' },
+          { src: 'assets/screenshots/drop-locations.jpg', caption: 'Drop — pickup, vehicle, charge' },
+          { src: 'assets/screenshots/profile.jpg', caption: 'Profile, wallet & student offer' }
+        ]
+      },
+      rider: {
+        title: 'Rider app',
+        slides: [
+          { src: 'assets/screenshots/rider-missions.jpg', caption: "Today’s Missions — pending / in progress" },
+          { src: 'assets/screenshots/rider-order-details.jpg', caption: 'Order details — accept & call customer' },
+          { src: 'assets/screenshots/rider-profile.jpg', caption: 'Profile — status, rating, earnings' },
+          { src: 'assets/screenshots/rider-wallet.jpg', caption: 'Wallet — earnings, cash / UPI, incentives' }
+        ]
+      },
+      merchant: {
+        title: 'Merchant app',
+        slides: [
+          { src: 'assets/screenshots/merchant-orders.jpg', caption: "Today’s Orders — pending confirmation" },
+          { src: 'assets/screenshots/merchant-products.jpg', caption: 'Products — featured, variants, pricing' },
+          { src: 'assets/screenshots/merchant-requests.jpg', caption: 'Requests — delivery request flow' },
+          { src: 'assets/screenshots/merchant-settings.jpg', caption: 'Settings — live status, payouts, reviews' }
+        ]
+      },
+      admin: {
+        title: 'Admin app',
+        slides: [
+          { src: 'assets/screenshots/admin-orders.jpg', caption: 'Orders — Food / Daily / Drop filters' },
+          { src: 'assets/screenshots/admin-order-details.jpg', caption: 'Order details — accept, edit, cancel' },
+          { src: 'assets/screenshots/admin-merchants.jpg', caption: 'Merchants — live grid, pin, pause all' },
+          { src: 'assets/screenshots/admin-merchant-dashboard.jpg', caption: 'Merchant dashboard — status & tools' },
+          { src: 'assets/screenshots/admin-finance-summary.jpg', caption: 'Finance Summary — pending, balance' },
+          { src: 'assets/screenshots/admin-finance-report.jpg', caption: 'Finance Report — status chart & totals' },
+          { src: 'assets/screenshots/admin-community.jpg', caption: 'Community — posts by customer / admin / merchant' },
+          { src: 'assets/screenshots/admin-customer-posts.jpg', caption: 'Customer posts — reviews & photos' },
+          { src: 'assets/screenshots/admin-others.jpg', caption: 'Others — coupons, riders, banners, ads' }
+        ]
+      }
+    };
+
+    const root = document.getElementById('gallery');
+    const titleEl = document.getElementById('gallery-title');
+    const imgEl = document.getElementById('gallery-img');
+    const captionEl = document.getElementById('gallery-caption');
+    const countEl = document.getElementById('gallery-count');
+    const dotsEl = document.getElementById('gallery-dots');
+    let slides = [];
+    let index = 0;
+
+    function renderSlide() {
+      const slide = slides[index];
+      if (!slide) return;
+      imgEl.src = slide.src;
+      imgEl.alt = slide.caption;
+      captionEl.textContent = slide.caption;
+      countEl.textContent = (index + 1) + ' / ' + slides.length;
+      dotsEl.querySelectorAll('button').forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === index);
+      });
+    }
+
+    function openGallery(key) {
+      const gallery = galleries[key];
+      if (!gallery) return;
+      slides = gallery.slides;
+      index = 0;
+      titleEl.textContent = gallery.title;
+      dotsEl.innerHTML = '';
+      slides.forEach(function (_, i) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        dot.addEventListener('click', function () {
+          index = i;
+          renderSlide();
+        });
+        dotsEl.appendChild(dot);
+      });
+      renderSlide();
+      root.hidden = false;
+      root.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('gallery-open');
+    }
+
+    function closeGallery() {
+      root.hidden = true;
+      root.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('gallery-open');
+      imgEl.removeAttribute('src');
+    }
+
+    function step(delta) {
+      if (!slides.length) return;
+      index = (index + delta + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    document.querySelectorAll('[data-gallery]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openGallery(btn.getAttribute('data-gallery'));
+      });
+    });
+    root.querySelectorAll('[data-close]').forEach(function (el) {
+      el.addEventListener('click', closeGallery);
+    });
+    root.querySelector('.gallery-prev').addEventListener('click', function () { step(-1); });
+    root.querySelector('.gallery-next').addEventListener('click', function () { step(1); });
+    document.addEventListener('keydown', function (e) {
+      if (root.hidden) return;
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
   </script>
 </body>
 </html>
